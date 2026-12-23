@@ -1,0 +1,42 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: portfolio-api
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/portfolio}
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  contact-to: ${CONTACT_TO:parichaygupta93@gmail.com}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  rate-limit:
+    max-requests: ${APP_RATE_LIMIT_MAX_REQUESTS:5}
+    window-seconds: ${APP_RATE_LIMIT_WINDOW_SECONDS:900}
+  mail:
+    provider: ${APP_MAIL_PROVIDER:smtp}
+    from: ${MAIL_FROM:portfolio@localhost}
+    http-endpoint: ${MAIL_HTTP_ENDPOINT:https://api.resend.com/emails}
+    api-key: ${MAIL_API_KEY:}
